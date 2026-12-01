@@ -17,7 +17,7 @@ Le restaurateur gère tout depuis un dashboard admin : lots, probabilités, dél
 - **Dashboard admin** : stats, clients, lots, calibrage des probabilités, QR code, paramètres
 - **Super-admin** : multi-restaurants, SMTP, Twilio
 - **Base de données** : Neon Postgres (persistante sur Vercel) — historique des tirages et statut (en attente / utilisé / expiré)
-- **Paiements** : Stripe Checkout (abonnement Pro)
+- **Paiements** : Stripe Checkout (abonnement Pro, **1 mois gratuit** puis 20 €/mois) — QR codes offerts selon le besoin
 - **SMS** : Twilio (optionnel, `SMS_ENABLED=1`)
 
 ## Installation
@@ -65,6 +65,7 @@ Voir [`.env.example`](.env.example). Les essentielles :
 | `SESSION_SECRET` | Secret cookie-session |
 | `SUPERADMIN_PASSWORD` | Mot de passe super-admin |
 | `STRIPE_*` | Checkout abonnement (optionnel) |
+| `STRIPE_TRIAL_DAYS` | Essai gratuit en jours (défaut `30`, `0` = off) |
 | `TWILIO_*` / `SMS_ENABLED` | SMS (optionnel) |
 
 Sur Vercel, Neon Marketplace injecte automatiquement `DATABASE_URL` (+ alias `POSTGRES_*`).
