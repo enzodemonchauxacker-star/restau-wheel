@@ -1473,13 +1473,24 @@ try {
   }
 } catch (_) { /* stripe non installé */ }
 
+function stripeTrialDays() {
+  const n = parseInt(process.env.STRIPE_TRIAL_DAYS || '30', 10);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.min(365, n);
+}
+
 app.get('/api/checkout/config', async (req, res) => {
+  const trialDays = stripeTrialDays();
   res.json({
     demo: !stripe,
     publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || null,
     amount: 2000,
     currency: 'eur',
-    label: 'Restau Wheel Pro — 20 €/mois',
+    label: trialDays
+      ? `Restau Wheel Pro — 1 mois gratuit, puis 20 €/mois`
+      : 'Restau Wheel Pro — 20 €/mois',
+    trial_days: trialDays,
+    qr_included: true,
   });
 });
 
@@ -1638,18 +1649,28 @@ app.post('/api/checkout', async (req, res) => {
   if (stripe && process.env.STRIPE_PRICE_ID) {
     try {
       const origin = `${req.protocol}://${req.get('host')}`;
+      const trialDays = stripeTrialDays();
+      const subscriptionData = {
+        ...(Object.keys(affiliateMeta).length ? { metadata: affiliateMeta } : {}),
+        ...(trialDays > 0 ? { trial_period_days: trialDays } : {}),
+      };
       const session = await stripe.checkout.sessions.create({
         mode: 'subscription',
         customer_email: email,
         line_items: [{ price: process.env.STRIPE_PRICE_ID, quantity: 1 }],
         success_url: `${origin}/admin?paid=1`,
         cancel_url: `${origin}/checkout?canceled=1`,
-        metadata: { customer_name: name, ...affiliateMeta },
-        subscription_data: Object.keys(affiliateMeta).length
-          ? { metadata: affiliateMeta }
-          : undefined,
+        metadata: {
+          customer_name: name,
+          trial_days: String(trialDays || 0),
+          qr_included: 'unlimited',
+          ...affiliateMeta,
+        },
+        subscription_data: Object.keys(subscriptionData).length ? subscriptionData : undefined,
+        // Carte enregistrée dès l’essai, prélèvement après le mois gratuit
+        payment_method_collection: 'always',
       });
-      return res.json({ checkoutUrl: session.url });
+      return res.json({ checkoutUrl: session.url, trial_days: trialDays });
     } catch (e) {
       console.error('Stripe error:', e.message);
       return res.status(500).json({ error: 'Erreur Stripe : ' + e.message });

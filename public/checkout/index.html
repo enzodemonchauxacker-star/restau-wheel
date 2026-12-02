@@ -369,15 +369,16 @@
     <div class="layout">
       <div>
         <div class="plan">
-          <div class="plan-tag" data-i18n="chk.plan.tag">ABONNEMENT</div>
+          <div class="plan-tag" data-i18n="chk.plan.tag">OFFRE</div>
           <h1 data-i18n="chk.plan.h1">Restau Wheel Pro</h1>
-          <div class="price"><span data-i18n="chk.plan.price">20€</span> <span data-i18n="chk.plan.per">/ mois</span></div>
+          <div class="price"><span data-i18n="chk.plan.price">1 mois gratuit</span> <span data-i18n="chk.plan.per">puis 20 € / mois</span></div>
           <ul>
-            <li data-i18n="chk.plan.f1">Roue illimitée & QR tables</li>
-            <li data-i18n="chk.plan.f2">Lots & probabilités personnalisés</li>
+            <li data-i18n="chk.plan.f1">QR codes offerts : autant que nécessaire (5, 100…)</li>
+            <li data-i18n="chk.plan.f2">Roue illimitée & lots personnalisés</li>
             <li data-i18n="chk.plan.f3">Validation des gains en caisse</li>
             <li data-i18n="chk.plan.f4">Emails automatiques</li>
           </ul>
+          <p class="plan-note" data-i18n="chk.plan.note" style="margin-top:1rem;font-size:0.88rem;color:rgba(255,248,231,0.55)">Carte enregistrée à l’inscription. Premier prélèvement après le mois offert.</p>
         </div>
 
         <div class="card-stage">
@@ -412,7 +413,7 @@
 
       <div class="form-panel" id="panel">
         <div id="form-wrap">
-          <h2 data-i18n="chk.pay.h2">Payer par carte</h2>
+          <h2 data-i18n="chk.pay.h2">Démarrer l’essai</h2>
           <form id="pay-form" autocomplete="on">
             <div class="field">
               <label data-i18n="chk.pay.name">Nom</label>
@@ -436,7 +437,7 @@
               <label data-i18n="chk.pay.email">Email</label>
               <input type="email" id="email" name="email" placeholder="toi@resto.fr" autocomplete="email" required style="font-family:var(--font-body);letter-spacing:0">
             </div>
-            <button type="submit" class="btn-pay" id="btn" data-i18n="chk.pay.btn">Payer 20€ →</button>
+            <button type="submit" class="btn-pay" id="btn" data-i18n="chk.pay.btn">Commencer 1 mois gratuit →</button>
             <p class="err" id="err"></p>
             <p class="secure">Stripe · PCI</p>
             <p style="margin-top:1rem;text-align:center">
@@ -621,7 +622,7 @@
       } catch (ex) {
         showErr(ex.message);
         btn.disabled = false;
-        btn.textContent = window.RW_I18N ? window.RW_I18N.t('chk.pay.btn') : 'Payer 20€ →';
+        btn.textContent = window.RW_I18N ? window.RW_I18N.t('chk.pay.btn') : 'Commencer 1 mois gratuit →';
       }
     });
   </script>
